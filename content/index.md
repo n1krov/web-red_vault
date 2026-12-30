@@ -4,9 +4,9 @@ cssclasses:
   - no-page-title
 ---
 
-<div align="center">
-  <h1 style="font-family: 'Fira Code', monospace; color: #00ff00; text-shadow: 0 0 5px #00ff00;">RED_VAULT</h1>
-  <p style="font-family: 'Fira Code', monospace; color: #8b949e;">CYBERSECURITY KNOWLEDGE BASE & DEVSECOPS</p>
+<div class="hero-header">
+  <h1 class="hero-title"><span class="glitch-title" data-text="RED_VAULT">RED_VAULT</span></h1>
+  <p class="hero-subtitle">CYBERSECURITY KNOWLEDGE BASE &amp; DEVSECOPS</p>
 </div>
 
 ***
@@ -15,23 +15,64 @@ cssclasses:
 > Welcome back, **n1krov**. You have successfully accessed the target mainframe. 
 > This is a centralized repository for documenting Offensive Security methodologies, DevSecOps infrastructure, and CTF Writeups.
 
-<div class="terminal-box" style="border: 0px solid #00ff00; padding: 15px; border-radius: 5px; background: rgba(0,255,0,0.05); font-family: 'Fira Code', monospace; color: #00ff00;">
-root@red_vault:~$ cat AUTOMATION.md <br><br>
-<span style="color: #7b949e"># This static site is fully automated and synced.</span><br>
-<span style="color: #7b949e"># Every push tracking the Obsidian vault triggers a CI/CD pipeline</span><br>
-<span style="color: #7b949e"># on GitHub Actions to deploy this Quartz-powered structure.</span><br><br>
-root@red_vault:~$ ./deploy_knowledge.sh <br>
-<span style="color: #2fb950">[+] Synchronizing with n1krov/red_vault repo... OK</span><br>
-<span style="color: #2fb950">[+] Injecting Frontmatter protocols... OK</span><br>
-<span style="color: #2fb950">[+] Generating static assets... OK</span><br>
-<span style="color: #2fb950">[+] Serving payloads via GitHub Pages.</span><br><br>
-root@red-vault:~$ <span id="typewriter"></span><span style="animation: blink 0s step-end infinite;">█</span>
+<div class="terminal-box" data-boot="true">
+  <div class="terminal-bar" aria-hidden="true">
+    <span class="terminal-dot"></span>
+    <span class="terminal-dot"></span>
+    <span class="terminal-dot"></span>
+    <span class="terminal-title">red_vault — bash</span>
+  </div>
+  <div class="terminal-body">
+    <div class="boot-line terminal-boot">[BOOT] Initializing RED_VAULT kernel v4... OK</div>
+    <div class="boot-line terminal-spacer"><span class="terminal-prompt">root@red_vault:~$</span> cat AUTOMATION.md</div>
+    <div class="boot-line terminal-comment"># This static site is fully automated and synced.</div>
+    <div class="boot-line terminal-comment"># Every push tracking the Obsidian vault triggers a CI/CD pipeline</div>
+    <div class="boot-line terminal-comment"># on GitHub Actions to deploy this Quartz-powered structure.</div>
+    <div class="boot-line terminal-spacer"><span class="terminal-prompt">root@red_vault:~$</span> ./deploy_knowledge.sh</div>
+    <div class="boot-line terminal-ok">[+] Synchronizing with n1krov/red_vault repo... OK</div>
+    <div class="boot-line terminal-ok">[+] Injecting Frontmatter protocols... OK</div>
+    <div class="boot-line terminal-ok">[+] Generating static assets... OK</div>
+    <div class="boot-line terminal-ok">[+] Serving payloads via GitHub Pages.</div>
+    <div class="boot-line terminal-spacer terminal-input"><span class="terminal-prompt">root@red_vault:~$</span> <span id="typewriter"></span><span class="terminal-cursor" aria-hidden="true">█</span></div>
+  </div>
 </div>
 
 ### Directory Index
 
-* 🗄️ **[apuntes](apuntes)** - *General notes, methodologies, and cheat sheets.*
-* 🐳 **[docker](docker)** - *Container security, virtualization, and deployment snippets.*
-* 🎯 **[overthewire](overthewire)** - *CTF writeups, wargame solutions and challenge walkthroughs.*
-* 📜 **[scripts](scripts)** - *Custom automation, reverse shells, and red-teaming scripts.*
-* 🛠️ **[templates](templates)** - *Markdown templates and structures for initializing new research.*
+<div class="section-grid">
+  <a class="section-card" href="apuntes" data-no-popover="true">
+    <div class="section-card-header">
+      <span class="section-card-icon" aria-hidden="true">🗄️</span>
+      <span class="section-card-title">apuntes/</span>
+    </div>
+    <p class="section-card-desc">General notes, methodologies, and cheat sheets.</p>
+  </a>
+  <a class="section-card" href="docker" data-no-popover="true">
+    <div class="section-card-header">
+      <span class="section-card-icon" aria-hidden="true">🐳</span>
+      <span class="section-card-title">docker/</span>
+    </div>
+    <p class="section-card-desc">Container security, virtualization, and deployment snippets.</p>
+  </a>
+  <a class="section-card" href="overthewire" data-no-popover="true">
+    <div class="section-card-header">
+      <span class="section-card-icon" aria-hidden="true">🎯</span>
+      <span class="section-card-title">overthewire/</span>
+    </div>
+    <p class="section-card-desc">CTF writeups, wargame solutions and challenge walkthroughs.</p>
+  </a>
+  <a class="section-card" href="scripts" data-no-popover="true">
+    <div class="section-card-header">
+      <span class="section-card-icon" aria-hidden="true">📜</span>
+      <span class="section-card-title">scripts/</span>
+    </div>
+    <p class="section-card-desc">Custom automation, reverse shells, and red-teaming scripts.</p>
+  </a>
+  <a class="section-card" href="templates" data-no-popover="true">
+    <div class="section-card-header">
+      <span class="section-card-icon" aria-hidden="true">🛠️</span>
+      <span class="section-card-title">templates/</span>
+    </div>
+    <p class="section-card-desc">Markdown templates and structures for initializing new research.</p>
+  </a>
+</div>
