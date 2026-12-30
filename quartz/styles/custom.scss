@@ -1,11 +1,12 @@
 @use "./base.scss";
+@use "./variables.scss" as *;
 
 // put your custom CSS here!
 
 /* Estilo hacker/terminal para el código en línea (ej. comandos pequeños) */
-p>code,
-li>code,
-td>code {
+p > code,
+li > code,
+td > code {
   color: #00ff00 !important;
   background-color: rgba(0, 255, 0, 0.1) !important;
   border: 1px solid rgba(0, 255, 0, 0.3);
@@ -28,16 +29,14 @@ pre::-webkit-scrollbar-thumb {
 
 /* Animacion del cursor de terminal global */
 @keyframes blink {
-  0% {
+  0%,
+  49% {
     opacity: 1;
   }
 
-  50% {
-    opacity: 0;
-  }
-
+  50%,
   100% {
-    opacity: 1;
+    opacity: 0;
   }
 }
 
@@ -151,7 +150,7 @@ article {
   td {
     border-bottom: 1px solid rgba(0, 255, 0, 0.2);
     border-right: 1px solid rgba(0, 255, 0, 0.2);
-    padding: 0.0rem 0.10rem;
+    padding: 0rem 0.1rem;
     /* Casillas mucho más ajustadas */
   }
 
@@ -181,5 +180,389 @@ article {
 
   tbody tr:hover {
     background-color: rgba(0, 255, 0, 0.1);
+  }
+}
+
+/* ==========================================================================
+   Portada: Hero & Glitch sutil en hover
+   ========================================================================== */
+
+.hero-header {
+  text-align: center;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.hero-title {
+  font-size: clamp(1.75rem, 6vw, 2.6rem);
+  margin: 0.5rem 0 0.35rem;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+
+  & > a[role="anchor"] {
+    display: none;
+  }
+}
+
+.hero-subtitle {
+  margin: 0;
+  color: #8b949e;
+  font-family: var(--codeFont);
+  font-size: clamp(0.78rem, 2.2vw, 0.95rem);
+  letter-spacing: 0.08em;
+}
+
+.glitch-title {
+  position: relative;
+  display: inline-block;
+  color: #00ff00;
+  text-shadow: 0 0 8px rgba(0, 255, 0, 0.45);
+  cursor: default;
+
+  &::before,
+  &::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &::before {
+    color: #00ffff;
+    clip-path: inset(0 0 52% 0);
+  }
+
+  &::after {
+    color: #ff0055;
+    clip-path: inset(52% 0 0 0);
+  }
+
+  &:hover,
+  &:focus-visible {
+    animation: glitch-main 0.35s steps(2, end) 1;
+
+    &::before {
+      animation: glitch-top 0.35s steps(2, end) 1;
+    }
+
+    &::after {
+      animation: glitch-bottom 0.35s steps(2, end) 1;
+    }
+  }
+}
+
+@keyframes glitch-main {
+  0%,
+  100% {
+    transform: translate(0);
+    text-shadow: 0 0 8px rgba(0, 255, 0, 0.45);
+  }
+  20% {
+    transform: translate(-1px, 1px);
+    text-shadow: 2px 0 rgba(0, 255, 255, 0.55), -2px 0 rgba(255, 0, 85, 0.45);
+  }
+  45% {
+    transform: translate(1px, -1px);
+    text-shadow: -2px 0 rgba(0, 255, 255, 0.45), 1px 0 rgba(0, 255, 0, 0.6);
+  }
+  70% {
+    transform: translate(-1px, 0);
+    text-shadow: 1px 0 rgba(255, 0, 85, 0.45), -1px 0 rgba(0, 255, 255, 0.5);
+  }
+}
+
+@keyframes glitch-top {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(0);
+  }
+  20% {
+    opacity: 0.75;
+    transform: translate(2px, -1px);
+    clip-path: inset(8% 0 60% 0);
+  }
+  45% {
+    opacity: 0.6;
+    transform: translate(-2px, 1px);
+    clip-path: inset(22% 0 48% 0);
+  }
+  75% {
+    opacity: 0.45;
+    transform: translate(1px, 0);
+    clip-path: inset(12% 0 66% 0);
+  }
+}
+
+@keyframes glitch-bottom {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(0);
+  }
+  25% {
+    opacity: 0.7;
+    transform: translate(-2px, 1px);
+    clip-path: inset(56% 0 12% 0);
+  }
+  55% {
+    opacity: 0.55;
+    transform: translate(2px, -1px);
+    clip-path: inset(66% 0 8% 0);
+  }
+  80% {
+    opacity: 0.4;
+    transform: translate(-1px, 0);
+    clip-path: inset(48% 0 24% 0);
+  }
+}
+
+/* ==========================================================================
+   Portada: Terminal box, secuencia de boot y cursor
+   ========================================================================== */
+
+.terminal-box {
+  background-color: #161b22;
+  border: 1px solid rgba(0, 255, 0, 0.35);
+  border-radius: 8px;
+  box-shadow: 0 0 16px rgba(0, 255, 0, 0.08);
+  font-family: var(--codeFont);
+  overflow: hidden;
+  margin: 1.5rem 0;
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.85rem;
+  background-color: rgba(13, 17, 23, 0.85);
+  border-bottom: 1px solid rgba(0, 255, 0, 0.2);
+}
+
+.terminal-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: rgba(0, 255, 0, 0.3);
+  flex-shrink: 0;
+
+  &:first-child {
+    background-color: rgba(255, 85, 85, 0.65);
+  }
+
+  &:nth-child(2) {
+    background-color: rgba(255, 170, 0, 0.65);
+  }
+
+  &:nth-child(3) {
+    background-color: rgba(0, 255, 0, 0.7);
+  }
+}
+
+.terminal-title {
+  margin-left: 0.35rem;
+  font-size: 0.78rem;
+  color: #8b949e;
+  letter-spacing: 0.03em;
+}
+
+.terminal-body {
+  padding: 1rem 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  overflow-x: auto;
+  overflow-wrap: anywhere;
+  color: #e2e8f0;
+}
+
+.boot-line {
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+
+html[data-rv-boot="pending"] .terminal-box[data-boot] .boot-line:not(.is-visible),
+.terminal-box.is-booting .boot-line:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(3px);
+}
+
+.terminal-box.is-booting {
+  cursor: pointer;
+}
+
+.terminal-boot {
+  color: #00ffff;
+}
+
+.terminal-prompt {
+  color: #00ff00;
+  font-weight: 700;
+}
+
+.terminal-comment {
+  color: #8b949e;
+}
+
+.terminal-ok {
+  color: #3fb950;
+}
+
+.terminal-spacer {
+  margin-top: 0.65rem;
+}
+
+.terminal-input {
+  min-height: 1.65em;
+}
+
+#typewriter {
+  color: #e2e8f0;
+}
+
+.terminal-cursor {
+  display: inline-block;
+  color: #00ff00;
+  animation: blink 1s step-end infinite;
+  margin-left: 1px;
+}
+
+/* ==========================================================================
+   Portada: Tarjetas de secciones
+   ========================================================================== */
+
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 0.9rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+article a.section-card,
+article a.section-card.internal {
+  background-color: #161b22;
+  padding: 1rem 1.1rem;
+  border-radius: 8px;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  border: 1px solid rgba(0, 255, 0, 0.24);
+  text-decoration: none;
+  position: relative;
+  font-weight: normal;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    background-color 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: #00ff00;
+    background-color: rgba(0, 255, 0, 0.06);
+    box-shadow:
+      0 0 14px rgba(0, 255, 0, 0.28),
+      inset 0 0 10px rgba(0, 255, 0, 0.08);
+    transform: translateY(-2px);
+    outline: none;
+
+    .section-card-desc {
+      color: #c9d1d9;
+    }
+  }
+}
+
+.section-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-card-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.section-card-title {
+  color: #00ff00;
+  font-family: var(--codeFont);
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.section-card-desc {
+  margin: 0;
+  color: #8b949e;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  transition: color 0.25s ease;
+}
+
+/* ==========================================================================
+   Responsive móvil
+   ========================================================================== */
+
+@media all and ($mobile) {
+  .terminal-body {
+    padding: 0.85rem 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  .section-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  article a.section-card,
+  article a.section-card.internal {
+    padding: 0.85rem 0.95rem;
+  }
+}
+
+/* ==========================================================================
+   Accesibilidad: prefers-reduced-motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-cursor {
+    animation: none;
+    opacity: 1;
+  }
+
+  .glitch-title {
+    &:hover,
+    &:focus-visible {
+      animation: none;
+    }
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
+  .boot-line,
+  html[data-rv-boot="pending"] .terminal-box[data-boot] .boot-line:not(.is-visible),
+  .terminal-box.is-booting .boot-line:not(.is-visible) {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  article a.section-card,
+  article a.section-card.internal {
+    transition: none;
+
+    &:hover,
+    &:focus-visible {
+      transform: none;
+    }
+  }
+
+  .section-card-desc {
+    transition: none;
   }
 }
